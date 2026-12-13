@@ -39,14 +39,32 @@ jobs:
           yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" --licenses > /dev/null
           "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Install dependencies & add Android platform
+      - name: Prepare project files & web directory
         run: |
-          npm install
+          mkdir -p www
+          cp index.html www/index.html
+          npm init -y
+
+      - name: Install Capacitor & add Android platform
+        run: |
+          npm install @capacitor/core@^6.1.2 @capacitor/cli@^6.1.2 @capacitor/android@^6.1.2
+          npx cap init "Алгебра 1-11" "ru.school.algebra11" --web-dir www
           npx cap add android
           npx cap sync android
 
-      - name: Lock screen orientation to Portrait in AndroidManifest.xml
+      - name: Apply PNG icon & lock Portrait orientation
         run: |
+          ICON_FILE=$(find . -maxdepth 1 -iname "*.png" | head -n 1)
+          if [ -n "$ICON_FILE" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                cp "$ICON_FILE" "$dir/ic_launcher.png"
+                cp "$ICON_FILE" "$dir/ic_launcher_round.png"
+                cp "$ICON_FILE" "$dir/ic_launcher_foreground.png"
+              fi
+            done
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          fi
           sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="portrait"/g' android/app/src/main/AndroidManifest.xml
 
       - name: Build Debug APK
