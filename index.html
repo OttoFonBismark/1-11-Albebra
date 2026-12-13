@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#312e81" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="screen-orientation" content="portrait" />
+  <meta name="x5-orientation" content="portrait" />
+  <title>Алгебра 1–11 класс: Правила и Примеры</title>
+
+  <!-- Встроенный Web App Manifest с жёсткой фиксацией портретной ориентации для Android / PWA / APK -->
+  <link rel="manifest" href='data:application/manifest+json,{
+    "name": "Алгебра 1–11 класс: Правила и Примеры",
+    "short_name": "Алгебра 1–11",
+    "start_url": ".",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#f8fafc",
+    "theme_color": "#312e81"
+  }' />
+
+  <style>
+    /* =====================================================================
+       БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС СТИЛЕЙ
+       ===================================================================== */
+    :root {
+      --primary: #3730a3;
+      --primary-grad: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+      --primary-light: #eef2ff;
+      --accent: #4f46e5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: #cbd5e1;
+      color: var(--text);
+      line-height: 1.45;
+      user-select: none;
+    }
+
+    /* =====================================================================
+       ЭКРАН-ЗАГЛУШКА ПРИ АЛЬБОМНОЙ ОРИЕНТАЦИИ НА МОБИЛЬНЫХ УСТРОЙСТВАХ
+       ===================================================================== */
+    #landscape-lock-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(160deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
+      color: #ffffff;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+    }
+
+    .phone-rotate-icon {
+      width: 68px;
+      height: 112px;
+      border: 4px solid #ffffff;
+      border-radius: 16px;
+      position: relative;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      animation: rotatePhoneAnim 2.4s ease-in-out infinite;
+    }
+
+    .phone-rotate-icon::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .phone-rotate-icon::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    @keyframes rotatePhoneAnim {
+      0%, 20% { transform: rotate(90deg); }
+      50%, 80% { transform: rotate(0deg); }
+      100% { transform: rotate(90deg); }
+    }
+
+    #landscape-lock-screen h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    #landscape-lock-screen p {
+      font-size: 14px;
+      color: #c7d2fe;
+      max-width: 310px;
+      line-height: 1.5;
+    }
+
+    /* На сенсорных устройствах (телефоны/планшеты) при альбомном повороте показываем заглушку */
+    @media screen and (orientation: landscape) and (pointer: coarse) {
+      #landscape-lock-screen {
+        display: flex !important;
+      }
+      #phone-viewport {
+        display: none !important;
+      }
+    }
+
+    /* =====================================================================
+       ВЕРТИКАЛЬНЫЙ КОНТЕЙНЕР ПРИЛОЖЕНИЯ (НА ПК — В РАМКЕ СМАРТФОНА)
+       ===================================================================== */
+    #desktop-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #phone-viewport {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* На десктопах с мышкой (pointer: fine) оборачиваем в вертикальный корпус телефона */
+    @media screen and (pointer: fine) and (min-width: 500px) {
+      #desktop-wrapper {
+        padding: 16px;
+        background: radial-gradient(circle at top, #e2e8f0 0%, #94a3b8 100%);
+      }
+      #phone-viewport {
+        width: 405px;
+        height: 820px;
+        max-height: 95vh;
+        border-radius: 40px;
+        border: 10px solid #1e293b;
+        box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.45), 0 0 0 2px #475569;
+      }
+    }
+
+    /* Статус-бар телефона (виден в превью на ПК) */
+    .phone-statusbar {
+      display: none;
+      height: 26px;
+      background: #312e81;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 20px 0;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .phone-notch {
+      width: 14px;
+      height: 14px;
+      background: #0f172a;
+      border-radius: 50%;
+    }
+
+    @media screen and (pointer: fine) and (min-width: 500px) {
+      .phone-statusbar {
+        display: flex;
+      }
+    }
+
+    /* =====================================================================
+       ШАПКА ПРИЛОЖЕНИЯ
+       ===================================================================== */
+    header {
+      background: var(--primary-grad);
+      color: #fff;
+      padding: calc(12px + var(--safe-top)) 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(49, 46, 129, 0.22);
+      z-index: 20;
+    }
+
+    header h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* =====================================================================
+       ОСНОВНАЯ ПРОКРУЧИВАЕМАЯ ОБЛАСТЬ
+       ===================================================================== */
+    main#appView {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px calc(24px + var(--safe-bottom));
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Горизонтальный скролл выбора класса (1–11 кл.) */
+    .grade-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      scrollbar-width: none;
+    }
+    .grade-bar::-webkit-scrollbar { display: none; }
+
+    .grade-btn {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .grade-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 8px rgba(55, 48, 163, 0.3);
+    }
+
+    /* Карточка темы в списке */
+    .topic-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 11px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .topic-card:active {
+      transform: scale(0.985);
+    }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .topic-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .topic-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .topic-formula-preview {
+      display: inline-block;
+      margin-top: 7px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .status-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+      transition: all 0.2s;
+    }
+
+    .status-dot.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    /* =====================================================================
+       МОДАЛЬНОЕ ОКНО ДЕТАЛЬНОГО РАЗБОРА ТЕМЫ
+       ===================================================================== */
+    .modal {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .back-btn:active {
+      background: var(--primary-light);
+    }
+
+    .fav-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      padding: 4px 8px;
+      cursor: pointer;
+      color: #f59e0b;
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px calc(28px + var(--safe-bottom));
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-topic-heading {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .section-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      user-select: text;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .formula-box {
+      background: #1e293b;
+      color: #f8fafc;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+      overflow-x: auto;
+      text-align: center;
+      border: 1px solid #334155;
+    }
+
+    .step {
+      padding: 6px 0;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    .step strong {
+      color: #0f172a;
+    }
+
+    /* Мини-тренажер «Проверь себя» */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-top: 8px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-option.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .quiz-option.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .quiz-explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: #334155;
+      display: none;
+    }
+
+    .done-btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-top: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(55, 48, 163, 0.25);
+      transition: background 0.2s;
+    }
+
+    .done-btn.completed {
+      background: var(--success);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    /* =====================================================================
+       ПОИСК И ШПАРГАЛКА ФОРМУЛ
+       ===================================================================== */
+    .search-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+      color: var(--text);
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .formula-card {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      user-select: text;
+    }
+
+    /* =====================================================================
+       НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ
+       ===================================================================== */
+    nav {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 19px;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Экран блокировки альбомной ориентации (срабатывает на телефонах/планшетах при повороте) -->
+  <div id="landscape-lock-screen">
+    <div class="phone-rotate-icon"></div>
+    <h2>Поверните устройство вертикально</h2>
+    <p>Приложение «Алгебра 1–11 класс» работает только в портретном (вертикальном) режиме для удобного чтения формул и примеров.</p>
+  </div>
+
+  <!-- Основная вертикальная оболочка -->
+  <div id="desktop-wrapper">
+    <div id="phone-viewport">
+
+      <!-- Имитация верхнего статус-бара смартфона при открытии на ПК -->
+      <div class="phone-statusbar">
+        <span>9:30</span>
+        <div class="phone-notch"></div>
+        <span>5G 100%</span>
+      </div>
+
+      <!-- Синяя шапка приложения -->
+      <header>
+        <h1>Алгебра 1–11 класс</h1>
+        <div class="progress-pill" id="progressPill">0 / 24 изучено</div>
+      </header>
+
+      <!-- Основная рабочая область -->
+      <main id="appView"></main>
+
+      <!-- Нижняя панель навигации -->
+      <nav>
+        <button class="nav-item active" data-tab="classes" onclick="switchTab('classes')">
+          <span class="nav-icon">📚</span>
+          <span>Классы</span>
+        </button>
+        <button class="nav-item" data-tab="formulas" onclick="switchTab('formulas')">
+          <span class="nav-icon">∑</span>
+          <span>Формулы</span>
+        </button>
+        <button class="nav-item" data-tab="search" onclick="switchTab('search')">
+          <span class="nav-icon">🔍</span>
+          <span>Поиск</span>
+        </button>
+        <button class="nav-item" data-tab="favs" onclick="switchTab('favs')">
+          <span class="nav-icon">★</span>
+          <span>Избранное</span>
+        </button>
+      </nav>
+
+      <!-- Полноэкранная карточка выбранной темы -->
+      <div class="modal" id="topicModal">
+        <div class="modal-header">
+          <button class="back-btn" onclick="closeModal()">← Назад</button>
+          <span id="modalGradeBadge" style="font-weight: 800; font-size: 14px; color: var(--text);"></span>
+          <button class="fav-btn" id="modalFavBtn" onclick="toggleCurrentFav()" title="В избранное">☆</button>
+        </div>
+        <div class="modal-body" id="modalContent"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. ПРИНУДИТЕЛЬНАЯ БЛОКИРОВКА ВЕРТИКАЛЬНОЙ ОРИЕНТАЦИИ (SCREEN ORIENTATION API)
+       ===================================================================== */
+    function lockPortraitOrientation() {
+      try {
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          screen.orientation.lock('portrait').catch(() => {});
+        }
+      } catch (e) {
+        // Игнорируем в браузерах, где lock требует полноэкранного режима
+      }
+    }
+
+    window.addEventListener('load', lockPortraitOrientation);
+    document.addEventListener('click', lockPortraitOrientation, { once: true });
+
+    /* =====================================================================
+       2. ПОЛНАЯ БАЗА ТЕМ ПО АЛГЕБРЕ С 1 ПО 11 КЛАСС (24 ТЕМЫ)
+       ===================================================================== */
+    const TOPICS = [
+      // -------------------- 1 КЛАСС --------------------
+      {
+        id: "1-1", grade: 1, title: "Сложение и вычитание в пределах 20",
+        sub: "Компоненты действий и переход через десяток",
+        rule: "Слагаемое + Слагаемое = Сумма. От перестановки слагаемых сумма не меняется. Чтобы вычесть число с переходом через десяток, сначала вычитают до 10, а затем остаток.",
+        formula: "a + b = b + a  |  14 − 6 = (14 − 4) − 2 = 8",
+        example: [
+          "Пример: Найти значение 8 + 7.",
+          "Шаг 1: Дополняем 8 до 10 (нужно прибавить 2).",
+          "Шаг 2: Разбиваем 7 на удобные слагаемые: 2 и 5.",
+          "Ответ: 8 + 2 + 5 = 15"
+        ],
+        quiz: {
+          q: "Чему равно значение выражения 15 − 8?",
+          options: ["6", "7 (Верно!)", "8"],
+          answer: 1,
+          explain: "Сначала вычитаем до десяти: 15 − 5 = 10, затем оставшиеся 3: 10 − 3 = 7."
+        }
+      },
+      {
+        id: "1-2", grade: 1, title: "Неизвестное слагаемое",
+        sub: "Первые алгебраические уравнения с x",
+        rule: "Чтобы найти неизвестное слагаемое, нужно из суммы вычесть известное слагаемое.",
+        formula: "x + a = b   ⇒   x = b − a",
+        example: [
+          "Пример: Решить уравнение x + 6 = 13.",
+          "Шаг 1: Сумма равна 13, известное слагаемое равно 6.",
+          "Шаг 2: Вычитаем из суммы известное слагаемое: x = 13 − 6.",
+          "Ответ: x = 7"
+        ],
+        quiz: {
+          q: "Найдите неизвестное число x: 9 + x = 16",
+          options: ["x = 7", "x = 8", "x = 25"],
+          answer: 0,
+          explain: "Неизвестное слагаемое равно разности суммы и известного слагаемого: 16 − 9 = 7."
+        }
+      },
+
+      // -------------------- 2 КЛАСС --------------------
+      {
+        id: "2-1", grade: 2, title: "Умножение и деление",
+        sub: "Смысл умножения и табличные случаи",
+        rule: "Умножение — это сложение одинаковых слагаемых. Множитель × Множитель = Произведение. Деление — действие, обратное умножению.",
+        formula: "a · b = b · a  |  a · 0 = 0  |  a · 1 = a",
+        example: [
+          "Пример: Заменить сумму 4 + 4 + 4 + 4 + 4 умножением.",
+          "Шаг 1: Слагаемое 4 повторяется ровно 5 раз.",
+          "Шаг 2: Записываем произведение 4 · 5.",
+          "Ответ: 20"
+        ],
+        quiz: {
+          q: "Чему равно произведение 7 · 8?",
+          options: ["54", "56", "64"],
+          answer: 1,
+          explain: "По таблице умножения 7 · 8 = 56."
+        }
+      },
+      {
+        id: "2-2", grade: 2, title: "Порядок действий со скобками",
+        sub: "Приоритет арифметических операций",
+        rule: "1) Первыми выполняются действия в скобках. 2) Далее умножение и деление по порядку слева направо. 3) В последнюю очередь — сложение и вычитание.",
+        formula: "1) ( ... )   →   2) · и :   →   3) + и −",
+        example: [
+          "Пример: Вычислить 30 − 3 · (12 − 7).",
+          "Шаг 1: Выполняем действие в скобках: 12 − 7 = 5.",
+          "Шаг 2: Выполняем умножение: 3 · 5 = 15.",
+          "Ответ: 30 − 15 = 15"
+        ],
+        quiz: {
+          q: "Вычислите: 20 − 12 : 4",
+          options: ["2", "17", "16"],
+          answer: 1,
+          explain: "Сначала деление 12 : 4 = 3, затем вычитание 20 − 3 = 17."
+        }
+      },
+
+      // -------------------- 3 КЛАСС --------------------
+      {
+        id: "3-1", grade: 3, title: "Распределительный закон",
+        sub: "Умножение суммы на число",
+        rule: "Чтобы умножить сумму на число, можно умножить на это число каждое слагаемое и полученные произведения сложить.",
+        formula: "(a + b) · c = a · c + b · c",
+        example: [
+          "Пример: Удобно вычислить 16 · 4.",
+          "Шаг 1: Представим число 16 в виде суммы (10 + 6).",
+          "Шаг 2: Умножим каждое слагаемое на 4: 10 · 4 + 6 · 4 = 40 + 24.",
+          "Ответ: 64"
+        ],
+        quiz: {
+          q: "Вычислите: (20 + 4) · 3",
+          options: ["64", "72", "27"],
+          answer: 1,
+          explain: "20 · 3 + 4 · 3 = 60 + 12 = 72."
+        }
+      },
+      {
+        id: "3-2", grade: 3, title: "Деление с остатком",
+        sub: "Неполное частное и условие остатка",
+        rule: "При делении с остатком остаток всегда строго меньше делителя. Проверка: неполное частное умножить на делитель и прибавить остаток.",
+        formula: "a = b · q + r,   где 0 ≤ r < b",
+        example: [
+          "Пример: Разделить 29 на 6 с остатком.",
+          "Шаг 1: Ближайшее число до 29, делящееся на 6 — это 24 (24 : 6 = 4).",
+          "Шаг 2: Находим остаток: 29 − 24 = 5 (5 < 6, условие выполнено).",
+          "Ответ: 4 (ост. 5)"
+        ],
+        quiz: {
+          q: "Какой остаток получится при делении 38 на 5?",
+          options: ["2", "3", "4"],
+          answer: 1,
+          explain: "35 делится на 5 (получается 7), остаток 38 − 35 = 3."
+        }
+      },
+
+      // -------------------- 4 КЛАСС --------------------
+      {
+        id: "4-1", grade: 4, title: "Скорость, время, расстояние",
+        sub: "Базовые формулы движения",
+        rule: "Чтобы найти расстояние, нужно скорость умножить на время. При встречном движении скорости складываются, при движении вдогонку — вычитаются.",
+        formula: "S = v · t   |   v = S : t   |   t = S : v",
+        example: [
+          "Пример: Поезд шёл 4 часа со скоростью 75 км/ч. Найти путь.",
+          "Шаг 1: Подставляем значения в формулу S = v · t.",
+          "Шаг 2: S = 75 · 4 = 300.",
+          "Ответ: 300 км"
+        ],
+        quiz: {
+          q: "За сколько часов автомобиль проедет 240 км при скорости 80 км/ч?",
+          options: ["2 ч", "3 ч", "4 ч"],
+          answer: 1,
+          explain: "Время равно отношению пути к скорости: t = 240 : 80 = 3 часа."
+        }
+      },
+      {
+        id: "4-2", grade: 4, title: "Доли и дроби (введение)",
+        sub: "Нахождение доли числа и числа по доле",
+        rule: "Знаменатель (внизу) показывает, на сколько равных частей разделили целое. Числитель (вверху) — сколько таких частей взяли.",
+        formula: "a/b от N = (N : b) · a",
+        example: [
+          "Пример: Найти 3/5 от числа 45.",
+          "Шаг 1: Находим одну пятую часть: 45 : 5 = 9.",
+          "Шаг 2: Берём 3 такие части: 9 · 3 = 27.",
+          "Ответ: 27"
+        ],
+        quiz: {
+          q: "Чему равны 2/3 от 60?",
+          options: ["20", "40", "45"],
+          answer: 1,
+          explain: "(60 : 3) · 2 = 20 · 2 = 40."
+        }
+      },
+
+      // -------------------- 5 КЛАСС --------------------
+      {
+        id: "5-1", grade: 5, title: "Обыкновенные дроби",
+        sub: "Основное свойство, сложение и вычитание",
+        rule: "Если числитель и знаменатель дроби умножить или разделить на одно и то же натуральное число, величина дроби не изменится. Складывать можно только дроби с одинаковым знаменателем.",
+        formula: "a/b = (a·k)/(b·k)   |   a/c + b/c = (a+b)/c",
+        example: [
+          "Пример: Вычислить 1/3 + 1/4.",
+          "Шаг 1: Находим общий знаменатель НОК(3, 4) = 12.",
+          "Шаг 2: Приводим дроби: 4/12 + 3/12 = 7/12.",
+          "Ответ: 7/12"
+        ],
+        quiz: {
+          q: "Чему равна сумма 1/2 + 1/6?",
+          options: ["2/8", "2/3", "1/3"],
+          answer: 1,
+          explain: "3/6 + 1/6 = 4/6, после сокращения на 2 получаем 2/3."
+        }
+      },
+      {
+        id: "5-2", grade: 5, title: "Десятичные дроби и проценты",
+        sub: "Операции с запятой и 1% = 0,01",
+        rule: "При сложении и вычитании десятичных дробей запятую записывают строго под запятой. Процент — это одна сотая часть числа (1% = 0,01).",
+        formula: "p% от A = A · (p / 100)",
+        example: [
+          "Пример: Найти 15% от 200.",
+          "Шаг 1: Переводим 15% в десятичную дробь: 0,15.",
+          "Шаг 2: Умножаем число на дробь: 200 · 0,15 = 30.",
+          "Ответ: 30"
+        ],
+        quiz: {
+          q: "Чему равны 25% от 80?",
+          options: ["15", "20", "25"],
+          answer: 1,
+          explain: "25% — это четверть числа: 80 · 0,25 = 20."
+        }
+      },
+
+      // -------------------- 6 КЛАСС --------------------
+      {
+        id: "6-1", grade: 6, title: "Отрицательные числа и модуль",
+        sub: "Сложение, вычитание и умножение знаков",
+        rule: "Модуль числа — это расстояние от начала отсчёта до точки на координатной прямой, он всегда неотрицателен. Минус на минус при умножении и делении даёт плюс.",
+        formula: "|a| = a (a ≥ 0),  |a| = −a (a < 0)  |  (−a)·(−b) = ab",
+        example: [
+          "Пример: Вычислить −12 + 7 − (−5).",
+          "Шаг 1: Раскрываем скобки: −12 + 7 + 5.",
+          "Шаг 2: Складываем: −5 + 5 = 0.",
+          "Ответ: 0"
+        ],
+        quiz: {
+          q: "Чему равно (−4) · (−6) − 10?",
+          options: ["−34", "14", "34"],
+          answer: 1,
+          explain: "(−4) · (−6) = 24; затем 24 − 10 = 14."
+        }
+      },
+      {
+        id: "6-2", grade: 6, title: "Пропорции",
+        sub: "Основное свойство пропорции",
+        rule: "Пропорция — это равенство двух отношений. В верной пропорции произведение крайних членов равно произведению средних членов.",
+        formula: "a / b = c / d   ⇔   a · d = b · c",
+        example: [
+          "Пример: Решить пропорцию x / 6 = 10 / 15.",
+          "Шаг 1: Применяем основное свойство: 15 · x = 6 · 10 = 60.",
+          "Шаг 2: Находим неизвестный множитель: x = 60 : 15.",
+          "Ответ: x = 4"
+        ],
+        quiz: {
+          q: "Найдите x из пропорции: 3 / x = 9 / 12",
+          options: ["4", "6", "36"],
+          answer: 0,
+          explain: "9x = 36  ⇒  x = 36 : 9 = 4."
+        }
+      },
+
+      // -------------------- 7 КЛАСС --------------------
+      {
+        id: "7-1", grade: 7, title: "Свойства степеней",
+        sub: "Степень с натуральным показателем",
+        rule: "При умножении степеней с одинаковым основанием показатели складываются, при делении — вычитаются, при возведении степени в степень — перемножаются.",
+        formula: "aⁿ·aᵐ = aⁿ⁺ᵐ  |  aⁿ:aᵐ = aⁿ⁻ᵐ  |  (aⁿ)ᵐ = aⁿᵐ  |  a⁰ = 1",
+        example: [
+          "Пример: Упростить (x³)⁴ · x² : x¹⁰.",
+          "Шаг 1: Возводим степень в степень: (x³)⁴ = x¹².",
+          "Шаг 2: Выполняем умножение и деление: x¹²⁺²⁻¹⁰ = x⁴.",
+          "Ответ: x⁴"
+        ],
+        quiz: {
+          q: "Упростите выражение: a⁵ · a³ : a²",
+          options: ["a⁶", "a¹³", "a¹⁰"],
+          answer: 0,
+          explain: "5 + 3 − 2 = 6, следовательно получаем a⁶."
+        }
+      },
+      {
+        id: "7-2", grade: 7, title: "Формулы сокращённого умножения",
+        sub: "Разность квадратов, квадрат суммы и разности",
+        rule: "Формулы сокращённого умножения (ФСУ) позволяют быстро раскрывать скобки и раскладывать многочлены на множители.",
+        formula: "(a ± b)² = a² ± 2ab + b²   |   a² − b² = (a − b)(a + b)",
+        example: [
+          "Пример: Вычислить 47² − 43² без калькулятора.",
+          "Шаг 1: Применяем формулу разности квадратов: (47 − 43)(47 + 43).",
+          "Шаг 2: Умножаем: 4 · 90 = 360.",
+          "Ответ: 360"
+        ],
+        quiz: {
+          q: "Раскройте скобки: (x − 3)²",
+          options: ["x² − 9", "x² − 6x + 9", "x² − 3x + 9"],
+          answer: 1,
+          explain: "(a − b)² = a² − 2ab + b² = x² − 2·x·3 + 3² = x² − 6x + 9."
+        }
+      },
+
+      // -------------------- 8 КЛАСС --------------------
+      {
+        id: "8-1", grade: 8, title: "Квадратные корни",
+        sub: "Арифметический корень и его свойства",
+        rule: "Арифметическим квадратным корнем из неотрицательного числа a называется неотрицательное число, квадрат которого равен a.",
+        formula: "√(ab) = √a · √b  |  √(a/b) = √a / √b  |  √(x²) = |x|",
+        example: [
+          "Пример: Упростить выражение √72.",
+          "Шаг 1: Разложим подкоренное число на множители: 72 = 36 · 2.",
+          "Шаг 2: Вынесем множитель из-под корня: √36 · √2 = 6√2.",
+          "Ответ: 6√2"
+        ],
+        quiz: {
+          q: "Чему равно произведение √18 · √2?",
+          options: ["6", "9", "36"],
+          answer: 0,
+          explain: "Объединяем под один корень: √(18 · 2) = √36 = 6."
+        }
+      },
+      {
+        id: "8-2", grade: 8, title: "Квадратные уравнения",
+        sub: "Дискриминант ax² + bx + c = 0",
+        rule: "Если D > 0 — два корня, D = 0 — один корень, D < 0 — корней нет.",
+        formula: "D = b² − 4ac   |   x₁,₂ = (−b ± √D) / (2a)",
+        example: [
+          "Пример: x² − 5x + 6 = 0",
+          "Шаг 1: D = (−5)² − 4 · 1 · 6 = 25 − 24 = 1",
+          "Шаг 2: x₁ = (5 + 1)/2 = 3;  x₂ = (5 − 1)/2 = 2",
+          "Ответ: x₁ = 2, x₂ = 3"
+        ],
+        quiz: {
+          q: "Найдите дискриминант: 2x² − 5x + 2 = 0",
+          options: ["9 (Верно!)", "21", "41"],
+          answer: 0,
+          explain: "D = (−5)² − 4 · 2 · 2 = 25 − 16 = 9."
+        }
+      },
+      {
+        id: "8-3", grade: 8, title: "Теорема Виета",
+        sub: "Корни приведённого квадратного уравнения",
+        rule: "В приведённом квадратном уравнении x² + px + q = 0 сумма корней равна второму коэффициенту, взятому с противоположным знаком, а произведение корней равно свободному члену.",
+        formula: "x₁ + x₂ = −p   |   x₁ · x₂ = q",
+        example: [
+          "Пример: Найти корни уравнения x² − 7x + 12 = 0 по теореме Виета.",
+          "Шаг 1: Записываем систему: x₁ + x₂ = 7 и x₁ · x₂ = 12.",
+          "Шаг 2: Подбираем два числа, дающих в произведении 12, а в сумме 7.",
+          "Ответ: x₁ = 3, x₂ = 4"
+        ],
+        quiz: {
+          q: "Чему равна сумма корней уравнения x² + 8x − 9 = 0?",
+          options: ["8", "−8", "−9"],
+          answer: 1,
+          explain: "По теореме Виета сумма корней равна −p = −8."
+        }
+      },
+
+      // -------------------- 9 КЛАСС --------------------
+      {
+        id: "9-1", grade: 9, title: "Арифметическая и геометрическая прогрессии",
+        sub: "Формулы n-го члена и суммы первых n членов",
+        rule: "В арифметической прогрессии каждый следующий член больше предыдущего на разность d. В геометрической — умножается на знаменатель q.",
+        formula: "aₙ = a₁ + d(n−1)  |  bₙ = b₁·qⁿ⁻¹  |  Sₙ = (a₁+aₙ)·n / 2",
+        example: [
+          "Пример: Найти 10-й член арифм. прогрессии: 3, 7, 11...",
+          "Шаг 1: Находим первый член a₁ = 3 и разность d = 7 − 3 = 4.",
+          "Шаг 2: Подставляем в формулу: a₁₀ = 3 + 4 · (10 − 1) = 3 + 36.",
+          "Ответ: a₁₀ = 39"
+        ],
+        quiz: {
+          q: "В геом. прогрессии b₁ = 2, q = 3. Найдите b₄:",
+          options: ["18", "54", "162"],
+          answer: 1,
+          explain: "b₄ = b₁ · q³ = 2 · 3³ = 2 · 27 = 54."
+        }
+      },
+      {
+        id: "9-2", grade: 9, title: "Квадратичная функция и парабола",
+        sub: "Вершина параболы y = ax² + bx + c и метод интервалов",
+        rule: "График квадратичной функции — парабола. При a > 0 ветви направлены вверх, при a < 0 — вниз. Координаты вершины вычисляются по формуле.",
+        formula: "x₀ = −b / (2a)   |   y₀ = y(x₀)",
+        example: [
+          "Пример: Найти вершину параболы y = x² − 6x + 5.",
+          "Шаг 1: Находим абсциссу: x₀ = −(−6) / (2 · 1) = 3.",
+          "Шаг 2: Подставляем x₀ в функцию: y₀ = 3² − 6 · 3 + 5 = −4.",
+          "Ответ: (3; −4)"
+        ],
+        quiz: {
+          q: "Найдите абсциссу вершины параболы y = 2x² + 8x − 1:",
+          options: ["2", "−2", "−4"],
+          answer: 1,
+          explain: "x₀ = −b / (2a) = −8 / (2 · 2) = −2."
+        }
+      },
+
+      // -------------------- 10 КЛАСС --------------------
+      {
+        id: "10-1", grade: 10, title: "Тригонометрия: тождества и формулы",
+        sub: "Синус, косинус, тангенс и формулы двойного угла",
+        rule: "Основное тригонометрическое тождество связывает sin и cos одного угла. Знаки функций определяются по координатным четвертям единичной окружности.",
+        formula: "sin²α + cos²α = 1  |  sin 2α = 2 sin α · cos α",
+        example: [
+          "Пример: Найти cos α, если sin α = 0,6 и α ∈ (0; π/2).",
+          "Шаг 1: Из тождества cos²α = 1 − sin²α = 1 − 0,36 = 0,64.",
+          "Шаг 2: В I четверти косинус положителен: cos α = +√0,64.",
+          "Ответ: cos α = 0,8"
+        ],
+        quiz: {
+          q: "Упростите выражение: 1 − sin²α",
+          options: ["cos²α", "tg²α", "−cos²α"],
+          answer: 0,
+          explain: "Из sin²α + cos²α = 1 следует, что cos²α = 1 − sin²α."
+        }
+      },
+      {
+        id: "10-2", grade: 10, title: "Логарифмы и их свойства",
+        sub: "Определение и преобразования (a > 0, a ≠ 1, b > 0)",
+        rule: "Логарифм числа b по основанию a — это показатель степени, в которую нужно возвести основание a, чтобы получить число b.",
+        formula: "logₐ(bc) = logₐb + logₐc   |   logₐ(bᵏ) = k · logₐb",
+        example: [
+          "Пример: Вычислить log₂ 12 − log₂ 3.",
+          "Шаг 1: Разность логарифмов равна логарифму частного: log₂(12 / 3).",
+          "Шаг 2: Вычисляем log₂ 4 (в какую степень возвести 2, чтобы получить 4).",
+          "Ответ: 2"
+        ],
+        quiz: {
+          q: "Чему равен log₃ 27?",
+          options: ["3", "9", "2"],
+          answer: 0,
+          explain: "3³ = 27, следовательно log₃ 27 = 3."
+        }
+      },
+
+      // -------------------- 11 КЛАСС --------------------
+      {
+        id: "11-1", grade: 11, title: "Производная и её геометрический смысл",
+        sub: "Правила дифференцирования и уравнение касательной",
+        rule: "Производная функции в точке x₀ равна угловому коэффициенту касательной (тангенсу угла наклона). В точках экстремума производная равна нулю или не существует.",
+        formula: "(xⁿ)' = n·xⁿ⁻¹  |  (sin x)' = cos x  |  (eˣ)' = eˣ  |  f'(x₀) = k",
+        example: [
+          "Пример: Найти производную функции f(x) = 3x⁴ − 5x + 7.",
+          "Шаг 1: Находим производную каждого слагаемого: (3x⁴)' = 12x³, (−5x)' = −5, (7)' = 0.",
+          "Шаг 2: Записываем итоговое выражение.",
+          "Ответ: f'(x) = 12x³ − 5"
+        ],
+        quiz: {
+          q: "Найдите производную функции f(x) = x³ + 4x:",
+          options: ["3x² + 4", "x² + 4", "3x³ + 4"],
+          answer: 0,
+          explain: "(x³)' = 3x², (4x)' = 4. Итого: 3x² + 4."
+        }
+      },
+      {
+        id: "11-2", grade: 11, title: "Первообразная и определённый интеграл",
+        sub: "Формула Ньютона–Лейбница и площадь фигуры",
+        rule: "Функция F(x) называется первообразной для f(x), если F'(x) = f(x). Определённый интеграл вычисляет площадь криволинейной трапеции на отрезке [a; b].",
+        formula: "∫ xⁿ dx = xⁿ⁺¹/(n+1) + C   |   ∫ₐᵇ f(x)dx = F(b) − F(a)",
+        example: [
+          "Пример: Вычислить определённый интеграл ∫₁³ 2x dx.",
+          "Шаг 1: Находим первообразную: F(x) = x².",
+          "Шаг 2: Применяем формулу Ньютона–Лейбница: F(3) − F(1) = 3² − 1² = 9 − 1.",
+          "Ответ: 8"
+        ],
+        quiz: {
+          q: "Чему равна первообразная для функции f(x) = 3x²?",
+          options: ["6x", "x³ + C", "3x³ + C"],
+          answer: 1,
+          explain: "Производная от x³ + C равна 3x², поэтому F(x) = x³ + C."
+        }
+      }
+    ];
+
+    /* =====================================================================
+       3. ШПАРГАЛКА ПО ВСЕМ ОСНОВНЫМ ФОРМУЛАМ АЛГЕБРЫ
+       ===================================================================== */
+    const FORMULAS = [
+      { cat: "7–8 класс", name: "Квадрат суммы и разности", eq: "(a ± b)² = a² ± 2ab + b²" },
+      { cat: "7–8 класс", name: "Разность квадратов", eq: "a² − b² = (a − b)(a + b)" },
+      { cat: "7–8 класс", name: "Сумма и разность кубов", eq: "a³ ± b³ = (a ± b)(a² ∓ ab + b²)" },
+      { cat: "7–8 класс", name: "Свойства степеней", eq: "aⁿ·aᵐ = aⁿ⁺ᵐ  |  (aⁿ)ᵐ = aⁿᵐ  |  a⁻ⁿ = 1/aⁿ" },
+      { cat: "8 класс", name: "Дискриминант и корни", eq: "D = b² − 4ac;   x₁,₂ = (−b ± √D) / (2a)" },
+      { cat: "8 класс", name: "Теорема Виета (x² + px + q = 0)", eq: "x₁ + x₂ = −p;   x₁ · x₂ = q" },
+      { cat: "9 класс", name: "Арифметическая прогрессия", eq: "aₙ = a₁ + d(n−1);   Sₙ = (a₁ + aₙ)·n / 2" },
+      { cat: "9 класс", name: "Геометрическая прогрессия", eq: "bₙ = b₁ · qⁿ⁻¹;   Sₙ = b₁(qⁿ − 1)/(q − 1)" },
+      { cat: "9 класс", name: "Вершина параболы", eq: "x₀ = −b / (2a);   y₀ = y(x₀)" },
+      { cat: "10 класс", name: "Основное тригонометрическое тождество", eq: "sin²α + cos²α = 1;   1 + tg²α = 1/cos²α" },
+      { cat: "10 класс", name: "Формулы двойного угла", eq: "sin 2α = 2 sin α cos α;   cos 2α = cos²α − sin²α" },
+      { cat: "10 класс", name: "Свойства логарифмов", eq: "logₐ(bc) = logₐb + logₐc;   a^(logₐb) = b" },
+      { cat: "11 класс", name: "Таблица производных", eq: "(xⁿ)' = nxⁿ⁻¹;   (ln x)' = 1/x;   (cos x)' = −sin x" },
+      { cat: "11 класс", name: "Формула Ньютона–Лейбница", eq: "∫ₐᵇ f(x)dx = F(b) − F(a)" }
+    ];
+
+    /* =====================================================================
+       4. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ЛОГИКА ИНТЕРФЕЙСА
+       ===================================================================== */
+    let state = {
+      tab: "classes",
+      grade: 8,
+      done: JSON.parse(localStorage.getItem("alg_done_v2") || '["8-1","8-2"]'),
+      favs: JSON.parse(localStorage.getItem("alg_favs_v2") || '["8-2"]'),
+      currentTopicId: null,
+      searchQuery: "",
+      formulaQuery: ""
+    };
+
+    function saveState() {
+      localStorage.setItem("alg_done_v2", JSON.stringify(state.done));
+      localStorage.setItem("alg_favs_v2", JSON.stringify(state.favs));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      document.getElementById("progressPill").textContent = `${state.done.length} / ${TOPICS.length} изучено`;
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      render();
+    }
+
+    function selectGrade(g) {
+      state.grade = g;
+      render();
+    }
+
+    function renderTopicCard(t) {
+      const isDone = state.done.includes(t.id);
+      return `
+        <div class="topic-card" onclick="openTopic('${t.id}')">
+          <div style="flex:1;min-width:0;">
+            <span class="topic-badge">${t.grade} класс</span>
+            <div class="topic-title">${t.title}</div>
+            <div class="topic-sub">${t.sub}</div>
+            <div class="topic-formula-preview">${t.formula.split("|")[0].trim()}</div>
+          </div>
+          <div class="status-dot ${isDone ? "done" : ""}">✓</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const view = document.getElementById("appView");
+      updateProgress();
+
+      if (state.tab === "classes") {
+        let gradesHtml = `<div class="grade-bar" id="gradeBar">`;
+        for (let g = 1; g <= 11; g++) {
+          gradesHtml += `<button class="grade-btn ${state.grade === g ? "active" : ""}" onclick="selectGrade(${g})">${g} кл.</button>`;
+        }
+        gradesHtml += `</div>`;
+
+        const list = TOPICS.filter(t => t.grade === state.grade);
+        view.innerHTML = gradesHtml + list.map(renderTopicCard).join("");
+
+        // Плавная прокрутка выбранного класса в область видимости
+        setTimeout(() => {
+          const activeBtn = document.querySelector(".grade-btn.active");
+          if (activeBtn) {
+            activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+        }, 10);
+      }
+
+      if (state.tab === "formulas") {
+        const fq = state.formulaQuery.trim().toLowerCase();
+        const filteredFormulas = fq
+          ? FORMULAS.filter(f =>
+              f.name.toLowerCase().includes(fq) ||
+              f.eq.toLowerCase().includes(fq) ||
+              f.cat.toLowerCase().includes(fq)
+            )
+          : FORMULAS;
+
+        view.innerHTML = `
+          <input class="search-input" type="text" placeholder="Фильтр формул (например: Виета, логарифм)..." value="${state.formulaQuery}" oninput="onFormulaSearch(this.value)" />
+          ${filteredFormulas.map(f => `
+            <div class="formula-card">
+              <span class="topic-badge">${f.cat}</span>
+              <div class="topic-title" style="font-size:15px">${f.name}</div>
+              <div class="formula-box">${f.eq}</div>
+            </div>
+          `).join("")}
+        `;
+      }
+
+      if (state.tab === "search") {
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = q
+          ? TOPICS.filter(t =>
+              t.title.toLowerCase().includes(q) ||
+              t.sub.toLowerCase().includes(q) ||
+              t.rule.toLowerCase().includes(q) ||
+              t.formula.toLowerCase().includes(q)
+            )
+          : TOPICS;
+
+        view.innerHTML = `
+          <input class="search-input" type="text" placeholder="Поиск по темам, правилам и формулам..." value="${state.searchQuery}" oninput="onSearch(this.value)" />
+          ${filtered.length
+            ? filtered.map(renderTopicCard).join("")
+            : '<p style="color:var(--muted);text-align:center;margin-top:32px;font-size:14px;">По вашему запросу ничего не найдено</p>'}
+        `;
+      }
+
+      if (state.tab === "favs") {
+        const favTopics = TOPICS.filter(t => state.favs.includes(t.id));
+        view.innerHTML = favTopics.length
+          ? favTopics.map(renderTopicCard).join("")
+          : '<div style="text-align:center;margin-top:48px;padding:0 16px;"><div style="font-size:36px;margin-bottom:8px;">☆</div><p style="color:var(--muted);font-size:14px;">Нажмите на звёздочку в правом верхнем углу любой темы, чтобы сохранить её в избранное.</p></div>';
+      }
+    }
+
+    function onSearch(val) {
+      state.searchQuery = val;
+      render();
+      const input = document.querySelector(".search-input");
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function onFormulaSearch(val) {
+      state.formulaQuery = val;
+      render();
+      const input = document.querySelector(".search-input");
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function openTopic(id) {
+      const t = TOPICS.find(item => item.id === id);
+      if (!t) return;
+      state.currentTopicId = id;
+
+      const isDone = state.done.includes(id);
+      const isFav = state.favs.includes(id);
+
+      document.getElementById("modalGradeBadge").textContent = `${t.grade} класс`;
+      document.getElementById("modalFavBtn").textContent = isFav ? "★" : "☆";
+
+      document.getElementById("modalContent").innerHTML = `
+        <h2 class="modal-topic-heading">${t.title}</h2>
+
+        <div class="section-box">
+          <span class="section-label">📖 ПРАВИЛО</span>
+          <p style="font-size:14.5px;color:#1e293b;">${t.rule}</p>
+          <div class="formula-box">${t.formula}</div>
+        </div>
+
+        <div class="section-box">
+          <span class="section-label">✏️ РАЗБОР ПРИМЕРА</span>
+          ${t.example.map(s => {
+            const boldPrefix = s.split(":")[0];
+            const rest = s.slice(boldPrefix.length);
+            return `<div class="step"><strong>${boldPrefix}</strong>${rest}</div>`;
+          }).join("")}
+        </div>
+
+        <div class="section-box">
+          <span class="section-label">❓ ПРОВЕРЬ СЕБЯ</span>
+          <p style="font-weight:700;font-size:14.5px;margin-bottom:4px;color:#0f172a;">${t.quiz.q}</p>
+          <div id="quizOptions">
+            ${t.quiz.options.map((opt, idx) => `
+              <button class="quiz-option" onclick="checkQuiz(${idx}, ${t.quiz.answer})">${String.fromCharCode(65 + idx)}) ${opt.replace(" (Верно!)", "")}</button>
+            `).join("")}
+          </div>
+          <div id="quizExplain" class="quiz-explain">${t.quiz.explain}</div>
+        </div>
+
+        <button class="done-btn ${isDone ? "completed" : ""}" id="markDoneBtn" onclick="toggleDone('${t.id}')">
+          ${isDone ? "✓ ТЕМА ИЗУЧЕНА" : "ОТМЕТИТЬ ТЕМУ КАК ИЗУЧЕННУЮ"}
+        </button>
+      `;
+
+      document.getElementById("topicModal").classList.add("open");
+      document.getElementById("modalContent").scrollTop = 0;
+    }
+
+    function closeModal() {
+      document.getElementById("topicModal").classList.remove("open");
+      render();
+    }
+
+    function checkQuiz(selected, correct) {
+      const buttons = document.querySelectorAll(".quiz-option");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correct) {
+          btn.classList.add("correct");
+          if (!btn.textContent.includes("(Верно!)")) {
+            btn.textContent += " (Верно!)";
+          }
+        } else if (idx === selected) {
+          btn.classList.add("wrong");
+        }
+      });
+      document.getElementById("quizExplain").style.display = "block";
+    }
+
+    function toggleDone(id) {
+      if (state.done.includes(id)) {
+        state.done = state.done.filter(x => x !== id);
+      } else {
+        state.done.push(id);
+      }
+      saveState();
+      openTopic(id);
+    }
+
+    function toggleCurrentFav() {
+      const id = state.currentTopicId;
+      if (!id) return;
+      if (state.favs.includes(id)) {
+        state.favs = state.favs.filter(x => x !== id);
+      } else {
+        state.favs.push(id);
+      }
+      saveState();
+      document.getElementById("modalFavBtn").textContent = state.favs.includes(id) ? "★" : "☆";
+    }
+
+    // Инициализация приложения
+    render();
+  </script>
+</body>
+</html>
